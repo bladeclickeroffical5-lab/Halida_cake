@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halida_Cake — Зимний каталог</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #d8eefb 0%, #eef7fd 55%, #f8fcff 100%);
+      color: #132933;
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* Зимний снег на чистом CSS */
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .snow span {
+      position: absolute;
+      top: -24px;
+      color: #ffffff;
+      font-size: 16px;
+      text-shadow: 0 1px 4px rgba(29, 111, 138, 0.25);
+      animation: fall 10s linear infinite;
+    }
+
+    .snow span:nth-child(1) { left: 6%; animation-duration: 9s; animation-delay: -1s; font-size: 14px; }
+    .snow span:nth-child(2) { left: 15%; animation-duration: 12s; animation-delay: -4s; font-size: 18px; }
+    .snow span:nth-child(3) { left: 24%; animation-duration: 8.5s; animation-delay: -2s; font-size: 12px; }
+    .snow span:nth-child(4) { left: 33%; animation-duration: 11s; animation-delay: -6s; font-size: 16px; }
+    .snow span:nth-child(5) { left: 42%; animation-duration: 9.5s; animation-delay: -3s; font-size: 13px; }
+    .snow span:nth-child(6) { left: 51%; animation-duration: 12.5s; animation-delay: -7s; font-size: 19px; }
+    .snow span:nth-child(7) { left: 60%; animation-duration: 8s; animation-delay: -5s; font-size: 14px; }
+    .snow span:nth-child(8) { left: 69%; animation-duration: 11.5s; animation-delay: -2.5s; font-size: 17px; }
+    .snow span:nth-child(9) { left: 78%; animation-duration: 10s; animation-delay: -8s; font-size: 13px; }
+    .snow span:nth-child(10) { left: 87%; animation-duration: 13s; animation-delay: -3.5s; font-size: 18px; }
+    .snow span:nth-child(11) { left: 94%; animation-duration: 9.2s; animation-delay: -6.5s; font-size: 15px; }
+
+    @keyframes fall {
+      0% { transform: translateY(-24px) translateX(0); }
+      50% { transform: translateY(50vh) translateX(10px); }
+      100% { transform: translateY(106vh) translateX(-8px); }
+    }
+
+    /* Шапка */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #c6e0f1;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      color: #132933;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #1d6f8a;
+    }
+
+    .phone-btn {
+      text-decoration: none;
+      color: #132933;
+      background: #e5f3fc;
+      border: 1px solid #c6e0f1;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .phone-btn:hover {
+      background: #d3eaf9;
+      border-color: #1d6f8a;
+    }
+
+    /* Основной блок */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 32px 0 16px;
+    }
+
+    .winter-badge {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid #c6e0f1;
+      color: #1d6f8a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4.5vw, 38px);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: #4a6877;
+      font-size: 15px;
+    }
+
+    /* Сетка карточек */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 16px 0 48px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #c6e0f1;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(19, 41, 51, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .zoom-toggle {
+      display: none;
+    }
+
+    .photo-label {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #dceef9;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .photo-label img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .photo-label:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Полноэкранный просмотр всей фотки на чистом CSS */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 22, 29, 0.9);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-toggle:checked + .photo-label + .lightbox {
+      display: flex;
+    }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      cursor: zoom-out;
+    }
+
+    .lightbox-box {
+      position: relative;
+      z-index: 2;
+      max-width: 95vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-box img {
+      max-width: 95vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+      background: #ffffff;
+    }
+
+    .lightbox-caption {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: #132933;
+      font-size: 24px;
+      line-height: 40px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      color: #7c4a1e;
+      background: #fdf3e7;
+      border: 1px solid #f0d5b8;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #132933;
+    }
+
+    .price {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1d6f8a;
+      margin-top: auto;
+    }
+
+    footer {
+      border-top: 1px solid #c6e0f1;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 14px;
+      color: #4a6877;
+      position: relative;
+      z-index: 2;
+    }
+
+    footer a {
+      color: #132933;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width: 520px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .card-body {
+        padding: 10px;
+      }
+      .title {
+        font-size: 14px;
+      }
+      .price {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true">
+    <span>❄</span><span>❅</span><span>❄</span><span>❅</span><span>❄</span><span>❅</span>
+    <span>❄</span><span>❅</span><span>❄</span><span>❅</span><span>❄</span>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">Halida<span>_Cake</span> ❄️</a>
+      <a href="" class="phone-btn">+7 775 605 00 44</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="winter-badge">❄️ Новогодний каталог кондитерской студии</div>
+      <h1>Halida_Cake</h1>
+      <p>Телефон для заказа: +7 775 605 00 44</p>
+    </section>
+
+    <section class="grid">
+      <!-- 1 -->
+      <article class="card">
+        <input type="checkbox" id="img-1" class="zoom-toggle" />
+        <label for="img-1" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/5991d7b1-e448-40d1-a782-67727366d542.png" alt="Новогодний торт" />
+        </label>
+        <div class="lightbox">
+          <label for="img-1" class="lightbox-backdrop"></label>
+          <label for="img-1" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/5991d7b1-e448-40d1-a782-67727366d542.png" alt="Новогодний торт" />
+            <div class="lightbox-caption">Новогодний торт — 14 000 ₸</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Новогодний торт</div>
+          <div class="price">14 000 ₸</div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="card">
+        <input type="checkbox" id="img-2" class="zoom-toggle" />
+        <label for="img-2" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/65eea590-ad95-40c3-a4fa-637e26c0e786.png" alt="Набор эклеров" />
+        </label>
+        <div class="lightbox">
+          <label for="img-2" class="lightbox-backdrop"></label>
+          <label for="img-2" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/65eea590-ad95-40c3-a4fa-637e26c0e786.png" alt="Набор эклеров" />
+            <div class="lightbox-caption">Набор эклеров — 12 000 ₸</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Набор эклеров</div>
+          <div class="price">12 000 ₸</div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="card">
+        <input type="checkbox" id="img-3" class="zoom-toggle" />
+        <label for="img-3" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/a503ba8b-9995-4f20-a799-01d9e9acf43d.png" alt="Моти чизкейки" />
+        </label>
+        <div class="lightbox">
+          <label for="img-3" class="lightbox-backdrop"></label>
+          <label for="img-3" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/a503ba8b-9995-4f20-a799-01d9e9acf43d.png" alt="Моти чизкейки" />
+            <div class="lightbox-caption">Моти чизкейки — 2 800 ₸ (шт)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Моти чизкейки</div>
+          <div class="price">2 800 ₸ (шт)</div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="card">
+        <input type="checkbox" id="img-4" class="zoom-toggle" />
+        <label for="img-4" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/1dee9294-aaae-49b8-9b05-c8e560c0d939.png" alt="Новогодний торт Halida_Cake" />
+        </label>
+        <div class="lightbox">
+          <label for="img-4" class="lightbox-backdrop"></label>
+          <label for="img-4" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/1dee9294-aaae-49b8-9b05-c8e560c0d939.png" alt="Новогодний торт Halida_Cake" />
+            <div class="lightbox-caption">Новогодний торт Halida_Cake — 16 000 ₸</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Новогодний торт Halida_Cake</div>
+          <div class="price">16 000 ₸</div>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="card">
+        <input type="checkbox" id="img-5" class="zoom-toggle" />
+        <label for="img-5" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/66529651-6e3d-4f31-801a-22a1bc1498c2.jpg" alt="Crumbl Cookies" />
+        </label>
+        <div class="lightbox">
+          <label for="img-5" class="lightbox-backdrop"></label>
+          <label for="img-5" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/66529651-6e3d-4f31-801a-22a1bc1498c2.jpg" alt="Crumbl Cookies" />
+            <div class="lightbox-caption">Crumbl Cookies — 1 000 ₸ (заморозка)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Crumbl Cookies</div>
+          <div class="price">1 000 ₸ (заморозка)</div>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="card">
+        <input type="checkbox" id="img-6" class="zoom-toggle" />
+        <label for="img-6" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/5784e849-1814-4962-a5a4-cd1d2cd1dc76.jpg" alt="Мини АРТ десерты в стаканчике" />
+        </label>
+        <div class="lightbox">
+          <label for="img-6" class="lightbox-backdrop"></label>
+          <label for="img-6" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/5784e849-1814-4962-a5a4-cd1d2cd1dc76.jpg" alt="Мини АРТ десерты в стаканчике" />
+            <div class="lightbox-caption">Мини АРТ десерты в стаканчике — 5 000 ₸</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Мини АРТ десерты в стаканчике</div>
+          <div class="price">5 000 ₸</div>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      
+
+      <!-- 8 -->
+      <article class="card">
+        <input type="checkbox" id="img-8" class="zoom-toggle" />
+        <label for="img-8" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/1804e449-d6f9-417c-98b4-a1065ee2304d.png" alt="Шоколадная фигурка Коза 2027" />
+        </label>
+        <div class="lightbox">
+          <label for="img-8" class="lightbox-backdrop"></label>
+          <label for="img-8" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/1804e449-d6f9-417c-98b4-a1065ee2304d.png" alt="Шоколадная фигурка Коза 2027" />
+            <div class="lightbox-caption">Фигурка «Коза 2027» (бельгийский шоколад) — 2 300 ₸</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Бельгийский шоколад</span>
+          <div class="title">Плитка шоколада « Символ 2027»</div>
+          <div class="price">1700 ₸</div>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="card">
+        <input type="checkbox" id="img-9" class="zoom-toggle" />
+        <label for="img-9" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/d2f91819-fe51-4592-8f5f-39c96812f3a4.png" alt="Шоколадное сердце с козой" />
+        </label>
+        <div class="lightbox">
+          <label for="img-9" class="lightbox-backdrop"></label>
+          <label for="img-9" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/d2f91819-fe51-4592-8f5f-39c96812f3a4.png" alt="Шоколадное сердце с козой" />
+            <div class="lightbox-caption">Шоколадное сердце с козой (бельгийский шоколад) — 1 800 ₸</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Бельгийский шоколад</span>
+          <div class="title">Плитка шоколада </div>
+          <div class="price">1 800 ₸</div>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="card">
+        <input type="checkbox" id="img-10" class="zoom-toggle" />
+        <label for="img-10" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/89fe0804-7d9c-40f4-9015-2667b101b1ce.jpg" alt="Шоколадная плитка в золотой рамке" />
+        </label>
+        <div class="lightbox">
+          <label for="img-10" class="lightbox-backdrop"></label>
+          <label for="img-10" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/89fe0804-7d9c-40f4-9015-2667b101b1ce.jpg" alt="Шоколадная плитка в золотой рамке" />
+            <div class="lightbox-caption">Шоколадная плитка в рамке (бельгийский шоколад) — 2 500 ₸</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Бельгийский шоколад</span>
+          <div class="title">Шоколадная плитка </div>
+          <div class="price">2 500 ₸</div>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="card">
+        <input type="checkbox" id="img-11" class="zoom-toggle" />
+        <label for="img-11" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/f7c54b73-c0d1-47da-a092-ceff4a296db4.png" alt="Мак-манго-малина" />
+        </label>
+        <div class="lightbox">
+          <label for="img-11" class="lightbox-backdrop"></label>
+          <label for="img-11" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/f7c54b73-c0d1-47da-a092-ceff4a296db4.png" alt="Мак-манго-малина" />
+            <div class="lightbox-caption">Мак-манго-малина — 2 000 ₸</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Мак-манго-малина</div>
+          <div class="price">2 000 ₸</div>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="card">
+        <input type="checkbox" id="img-12" class="zoom-toggle" />
+        <label for="img-12" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/6ac238f6-99b8-445e-a3bb-b9d6ac4ec422.png" alt="Десерт Halida_Cake" />
+        </label>
+        <div class="lightbox">
+          <label for="img-12" class="lightbox-backdrop"></label>
+          <label for="img-12" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/6ac238f6-99b8-445e-a3bb-b9d6ac4ec422.png" alt="Десерт Halida_Cake" />
+            <div class="lightbox-caption">Арт десерты</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Арт десерты</div>
+          <div class="price">5000 тг</div>
+        </div>
+      </article>
+
+      <!-- 13 -->
+      <article class="card">
+        <input type="checkbox" id="img-13" class="zoom-toggle" />
+        <label for="img-13" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/04135cd9-00ff-477a-8e61-c7b12514be37.png" alt="Десерт Halida_Cake" />
+        </label>
+        <div class="lightbox">
+          <label for="img-13" class="lightbox-backdrop"></label>
+          <label for="img-13" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/04135cd9-00ff-477a-8e61-c7b12514be37.png" alt="Десерт Halida_Cake" />
+            <div class="lightbox-caption">Манго марокуйя</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Манго марокуйя </div>
+          <div class="price">2000 тг</div>
+        </div>
+      </article>
+
+      <!-- 14 -->
+      <article class="card">
+        <input type="checkbox" id="img-14" class="zoom-toggle" />
+        <label for="img-14" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/cf0b4026-803d-4ffa-b0ce-f16b3ba1fdf7.png" alt="Десерт Halida_Cake" />
+        </label>
+        <div class="lightbox">
+          <label for="img-14" class="lightbox-backdrop"></label>
+          <label for="img-14" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/cf0b4026-803d-4ffa-b0ce-f16b3ba1fdf7.png" alt="Десерт Halida_Cake" />
+            <div class="lightbox-caption">San sebastian (чизкейк)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">San sebastian (чизкейк)</div>
+          <div class="price">1800 тг</div>
+        </div>
+      </article>
+
+      <!-- 15 -->
+      <article class="card">
+        <input type="checkbox" id="img-15" class="zoom-toggle" />
+        <label for="img-15" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/512adfde-4537-4a18-9345-5f014529a485.png" alt="Десерт Halida_Cake" />
+        </label>
+        <div class="lightbox">
+          <label for="img-15" class="lightbox-backdrop"></label>
+          <label for="img-15" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/512adfde-4537-4a18-9345-5f014529a485.png" alt="Десерт Halida_Cake" />
+            <div class="lightbox-caption">проффесор</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Проффесор</div>
+          <div class="price">1800 тг</div>
+        </div>
+      </article>
+
+      <!-- 16 -->
+      <article class="card">
+        <input type="checkbox" id="img-16" class="zoom-toggle" />
+        <label for="img-16" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/ea09d6e3-fd42-46b2-8c8a-2330b5927732.png" alt="Десерт Halida_Cake" />
+        </label>
+        <div class="lightbox">
+          <label for="img-16" class="lightbox-backdrop"></label>
+          <label for="img-16" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/ea09d6e3-fd42-46b2-8c8a-2330b5927732.png" alt="Десерт Halida_Cake" />
+            <div class="lightbox-caption">Dubai (дубайский чизкейк)</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Dubai (дубайский чизкейк)</div>
+          <div class="price">2000 тг</div>
+        </div>
+      </article>
+
+      <!-- 17 -->
+      <article class="card">
+        <input type="checkbox" id="img-17" class="zoom-toggle" />
+        <label for="img-17" class="photo-label">
+          <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/aea22053-4993-467d-b6ed-75f90c79d050.png" alt="Десерт Halida_Cake" />
+        </label>
+        <div class="lightbox">
+          <label for="img-17" class="lightbox-backdrop"></label>
+          <label for="img-17" class="lightbox-close" aria-label="Закрыть">&times;</label>
+          <div class="lightbox-box">
+            <img src="https://i.supaimg.com/1c714447-d379-4baa-b2a5-12cca5fafb86/aea22053-4993-467d-b6ed-75f90c79d050.png" alt="Десерт Halida_Cake" />
+            <div class="lightbox-caption">Бокс Cookies</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="title">Бокс Cookies</div>
+          <div class="price">12000 тг</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Halida_Cake • <a href="">+7 775 605 00 44</a>
+  </footer>
+</body>
+</html>
